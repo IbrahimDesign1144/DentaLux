@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ДентаЛюкс — Стоматологическая клиника в Исфаре</title>
+<meta name="description" content="Профессиональная стоматология ДентаЛюкс в Исфаре. Лечение, протезирование, имплантация, ортодонтия. Запись на приём по телефону.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.11.0/dist/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green:#1D9E75;
+  --green-dark:#085041;
+  --green-mid:#0F6E56;
+  --green-light:#E1F5EE;
+  --blue-light:#E6F1FB;
+  --text:#1a1a1a;
+  --text-muted:#555;
+  --text-hint:#888;
+  --bg:#fff;
+  --bg-alt:#f5f7f6;
+  --border:rgba(0,0,0,0.09);
+  --radius:8px;
+  --radius-lg:12px;
+  --font:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--text);background:var(--bg);line-height:1.6}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+
+/* ── NAVBAR ── */
+.nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 2rem;height:64px;
+  background:#fff;border-bottom:0.5px solid var(--border);
+  position:sticky;top:0;z-index:100;
+}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{width:36px;height:36px;background:var(--green);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-text{font-size:16px;font-weight:700;color:var(--text)}
+.logo-sub{font-size:11px;color:var(--text-hint)}
+.nav-links{display:flex;gap:1.75rem;list-style:none}
+.nav-links a{font-size:13px;color:var(--text-muted);transition:color .2s}
+.nav-links a:hover{color:var(--green)}
+.nav-cta{background:var(--green);color:#fff;padding:9px 20px;border-radius:var(--radius);font-size:13px;font-weight:600;border:none;cursor:pointer;transition:background .2s}
+.nav-cta:hover{background:var(--green-mid)}
+.hamburger{display:none;background:none;border:none;font-size:26px;cursor:pointer;color:var(--text);line-height:1}
+.mobile-menu{display:none;position:fixed;inset:0;background:#fff;z-index:200;flex-direction:column;padding:2rem;gap:1.5rem}
+.mobile-menu.open{display:flex}
+.mobile-menu-close{align-self:flex-end;background:none;border:none;font-size:28px;cursor:pointer;color:var(--text)}
+.mobile-menu a{font-size:18px;color:var(--text);padding:0.5rem 0;border-bottom:0.5px solid var(--border)}
+.mobile-menu a:hover{color:var(--green)}
+.mobile-cta{background:var(--green);color:#fff;padding:14px;border-radius:var(--radius);font-size:15px;font-weight:600;border:none;cursor:pointer;margin-top:1rem;width:100%}
+
+/* ── HERO ── */
+.hero{
+  background:linear-gradient(135deg,#E1F5EE 0%,#f8fffe 55%,#E6F1FB 100%);
+  padding:5rem 2rem;display:flex;align-items:center;gap:3rem;flex-wrap:wrap;
+}
+.hero-text{flex:1;min-width:280px}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:#fff;border:0.5px solid #9FE1CB;border-radius:20px;
+  padding:5px 14px;font-size:12px;color:#0F6E56;margin-bottom:1.5rem;
+}
+.hero h1{font-size:40px;font-weight:800;line-height:1.2;margin-bottom:1rem;color:var(--green-dark)}
+.hero h1 span{color:var(--green)}
+.hero-desc{font-size:15px;color:var(--text-muted);line-height:1.75;margin-bottom:2rem;max-width:440px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn-primary{background:var(--green);color:#fff;padding:13px 26px;border-radius:var(--radius);font-size:14px;font-weight:600;border:none;cursor:pointer;transition:background .2s;display:inline-block}
+.btn-primary:hover{background:var(--green-mid)}
+.btn-outline{background:transparent;color:var(--green);border:1.5px solid var(--green);padding:12px 24px;border-radius:var(--radius);font-size:14px;font-weight:600;cursor:pointer;transition:background .2s;display:inline-block}
+.btn-outline:hover{background:var(--green-light)}
+.hero-stats{display:flex;gap:2.5rem;margin-top:2.5rem;flex-wrap:wrap}
+.stat-num{font-size:28px;font-weight:800;color:var(--green-dark)}
+.stat-label{font-size:11px;color:var(--text-hint);margin-top:2px}
+
+.hero-card-wrap{flex:0 0 280px;position:relative}
+.hero-card{
+  background:#fff;border:0.5px solid var(--border);border-radius:16px;
+  padding:2rem;text-align:center;
+  box-shadow:0 8px 32px rgba(29,158,117,0.1);
+}
+.tooth-circle{width:88px;height:88px;background:var(--green-light);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem}
+.hero-card h3{font-size:15px;font-weight:700;margin-bottom:6px;color:var(--green-dark)}
+.hero-card p{font-size:12px;color:var(--text-muted);line-height:1.65}
+.card-tags{margin-top:1rem;padding-top:1rem;border-top:0.5px solid var(--border);display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.card-tag{font-size:11px;background:var(--green-light);color:var(--green-dark);padding:4px 11px;border-radius:20px;font-weight:500}
+.float-badge{
+  position:absolute;top:-12px;right:-12px;
+  background:var(--green);color:#fff;border-radius:var(--radius);
+  padding:8px 14px;font-size:12px;font-weight:600;
+  box-shadow:0 3px 10px rgba(0,0,0,0.18);
+}
+
+/* ── SECTIONS ── */
+.section{padding:4.5rem 2rem}
+.section-alt{padding:4.5rem 2rem;background:var(--bg-alt)}
+.section-header{text-align:center;margin-bottom:3rem}
+.section-tag{font-size:11px;font-weight:700;color:var(--green);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px}
+.section-header h2{font-size:30px;font-weight:800;color:var(--text);margin-bottom:10px}
+.section-header p{font-size:14px;color:var(--text-muted);max-width:480px;margin:0 auto;line-height:1.75}
+.grid-wrap{max-width:960px;margin:0 auto}
+
+/* ── SERVICES ── */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.service-card{background:#fff;border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;transition:border-color .2s,box-shadow .2s;cursor:default}
+.service-card:hover{border-color:var(--green);box-shadow:0 6px 20px rgba(29,158,117,0.1)}
+.svc-icon{width:48px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem}
+.service-card h3{font-size:14px;font-weight:700;margin-bottom:6px}
+.service-card p{font-size:12px;color:var(--text-muted);line-height:1.65}
+.svc-price{font-size:12px;color:var(--green);font-weight:700;margin-top:10px}
+
+/* ── WHY ── */
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.why-card{background:#fff;border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:1.75rem}
+.why-num{font-size:32px;font-weight:800;color:var(--green);margin-bottom:8px}
+.why-card h4{font-size:14px;font-weight:700;margin-bottom:6px}
+.why-card p{font-size:12px;color:var(--text-muted);line-height:1.65}
+
+/* ── DOCTORS ── */
+.doctors-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.doctor-card{background:#fff;border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:2rem;text-align:center}
+.avatar{width:68px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;margin:0 auto 1rem}
+.doctor-card h3{font-size:15px;font-weight:700;margin-bottom:5px}
+.doctor-card .spec{font-size:12px;color:var(--green);font-weight:600;margin-bottom:5px}
+.doctor-card .exp{font-size:11px;color:var(--text-hint)}
+
+/* ── REVIEWS ── */
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.review-card{background:#fff;border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem}
+.stars{color:#EF9F27;font-size:15px;margin-bottom:10px;letter-spacing:2px}
+.review-text{font-size:13px;color:var(--text-muted);line-height:1.75;margin-bottom:14px}
+.review-author{display:flex;align-items:center;gap:10px}
+.r-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.r-name{font-size:13px;font-weight:700}
+.r-date{font-size:11px;color:var(--text-hint)}
+
+/* ── CTA ── */
+.cta-section{background:linear-gradient(135deg,var(--green-dark),var(--green));padding:5rem 2rem;text-align:center;color:#fff}
+.cta-section .section-tag{color:#9FE1CB}
+.cta-section h2{font-size:30px;font-weight:800;margin-bottom:1rem}
+.cta-section p{font-size:14px;opacity:.85;margin-bottom:2rem;max-width:400px;margin-left:auto;margin-right:auto;line-height:1.75}
+.cta-form{display:flex;gap:10px;max-width:460px;margin:0 auto 2.5rem;flex-wrap:wrap;justify-content:center}
+.cta-form input{flex:1;min-width:200px;padding:14px 18px;border-radius:var(--radius);border:none;font-size:14px;outline:none;font-family:var(--font)}
+.cta-form button{background:#fff;color:var(--green-dark);padding:14px 28px;border-radius:var(--radius);border:none;font-size:14px;font-weight:700;cursor:pointer;transition:background .2s}
+.cta-form button:hover{background:var(--green-light)}
+.cta-info{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap}
+.cta-info-item{display:flex;align-items:center;gap:8px;font-size:13px;opacity:.9}
+
+/* ── FOOTER ── */
+.footer{
+  background:#fff;border-top:0.5px solid var(--border);
+  padding:3.5rem 2rem;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:2.5rem;
+}
+.footer-brand p{font-size:12px;color:var(--text-hint);margin-top:10px;line-height:1.65;max-width:200px}
+.footer-col h4{font-size:13px;font-weight:700;margin-bottom:14px}
+.footer-col a{display:block;font-size:12px;color:var(--text-muted);margin-bottom:8px;transition:color .2s}
+.footer-col a:hover{color:var(--green)}
+.footer-bottom{background:var(--bg-alt);padding:1rem 2rem;text-align:center;font-size:12px;color:var(--text-hint);border-top:0.5px solid var(--border)}
+
+/* ── MOBILE ── */
+@media(max-width:700px){
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:block}
+  .hero{padding:3rem 1.25rem;gap:2rem}
+  .hero h1{font-size:28px}
+  .hero-card-wrap{flex:0 0 100%;width:100%}
+  .section,.section-alt{padding:3rem 1.25rem}
+  .cta-section{padding:3rem 1.25rem}
+  .footer{padding:2.5rem 1.25rem}
+  .hero-stats{gap:1.5rem}
+  .stat-num{font-size:22px}
+}
+</style>
+</head>
+<body>
+
+<h1 class="sr-only">ДентаЛюкс — Стоматологическая клиника в Исфаре</h1>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Меню навигации">
+  <button class="mobile-menu-close" onclick="closeMobile()" aria-label="Закрыть меню">&#10005;</button>
+  <a href="#services" onclick="closeMobile()">Услуги</a>
+  <a href="#doctors" onclick="closeMobile()">Врачи</a>
+  <a href="#reviews" onclick="closeMobile()">Отзывы</a>
+  <a href="#contact" onclick="closeMobile()">Контакты</a>
+  <button class="mobile-cta" onclick="closeMobile();scrollTo('#contact')">Записаться на приём</button>
+</div>
+
+<!-- NAVBAR -->
+<nav class="nav" role="navigation" aria-label="Главное меню">
+  <a class="logo" href="#">
+    <div class="logo-icon"><i class="ti ti-tooth" style="color:#fff;font-size:20px" aria-hidden="true"></i></div>
+    <div><div class="logo-text">ДентаЛюкс</div><div class="logo-sub">Стоматологическая клиника</div></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Услуги</a></li>
+    <li><a href="#doctors">Врачи</a></li>
+    <li><a href="#reviews">Отзывы</a></li>
+    <li><a href="#contact">Контакты</a></li>
+  </ul>
+  <a class="nav-cta" href="#contact"><i class="ti ti-calendar-plus" style="vertical-align:-2px;margin-right:6px" aria-hidden="true"></i>Записаться</a>
+  <button class="hamburger" onclick="openMobile()" aria-label="Открыть меню">&#9776;</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-badge">
+      <i class="ti ti-star-filled" style="color:#EF9F27;font-size:12px" aria-hidden="true"></i>
+      Лучшая клиника 2024 · Исфара
+    </div>
+    <h1>Ваша улыбка —<br><span>наша гордость</span></h1>
+    <p class="hero-desc">Современная стоматология с опытными врачами, передовым оборудованием и индивидуальным подходом к каждому пациенту. Безболезненно, быстро, надёжно.</p>
+    <div class="hero-btns">
+      <a class="btn-primary" href="#contact"><i class="ti ti-calendar" style="vertical-align:-2px;margin-right:6px" aria-hidden="true"></i>Записаться на приём</a>
+      <a class="btn-outline" href="#services">Наши услуги</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">15+</div><div class="stat-label">лет опыта</div></div>
+      <div><div class="stat-num">8000+</div><div class="stat-label">пациентов</div></div>
+      <div><div class="stat-num">98%</div><div class="stat-label">довольны лечением</div></div>
+    </div>
+  </div>
+  <div class="hero-card-wrap">
+    <div class="float-badge"><i class="ti ti-shield-check" style="vertical-align:-2px;margin-right:4px" aria-hidden="true"></i>Гарантия 2 года</div>
+    <div class="hero-card">
+      <div class="tooth-circle"><i class="ti ti-tooth" style="font-size:44px;color:#1D9E75" aria-hidden="true"></i></div>
+      <h3>Бесплатная консультация</h3>
+      <p>Первичный осмотр и план лечения — бесплатно для каждого пациента</p>
+      <div class="card-tags">
+        <span class="card-tag">Детская</span>
+        <span class="card-tag">Взрослая</span>
+        <span class="card-tag">Экстренная</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="section-header">
+    <div class="section-tag">Наши услуги</div>
+    <h2>Полный спектр стоматологических услуг</h2>
+    <p>Лечим любые проблемы с зубами — от профилактики до сложного протезирования</p>
+  </div>
+  <div class="grid-wrap">
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="svc-icon" style="background:#E1F5EE"><i class="ti ti-stethoscope" style="font-size:22px;color:#1D9E75" aria-hidden="true"></i></div>
+        <h3>Терапия и лечение</h3>
+        <p>Лечение кариеса, пульпита, периодонтита. Современные материалы и безболезненные методы.</p>
+        <div class="svc-price">от 500 сомони</div>
+      </div>
+      <div class="service-card">
+        <div class="svc-icon" style="background:#E6F1FB"><i class="ti ti-sparkles" style="font-size:22px;color:#378ADD" aria-hidden="true"></i></div>
+        <h3>Отбеливание</h3>
+        <p>Профессиональное отбеливание зубов. Результат виден сразу — до 8 тонов светлее.</p>
+        <div class="svc-price">от 800 сомони</div>
+      </div>
+      <div class="service-card">
+        <div class="svc-icon" style="background:#EEEDFE"><i class="ti ti-replace" style="font-size:22px;color:#7F77DD" aria-hidden="true"></i></div>
+        <h3>Протезирование</h3>
+        <p>Коронки, виниры, мосты, съёмные протезы. Восстановим любой зуб.</p>
+        <div class="svc-price">от 1200 сомони</div>
+      </div>
+      <div class="service-card">
+        <div class="svc-icon" style="background:#FAECE7"><i class="ti ti-settings" style="font-size:22px;color:#D85A30" aria-hidden="true"></i></div>
+        <h3>Имплантация</h3>
+        <p>Установка зубных имплантов. Пожизненная замена отсутствующего зуба.</p>
+        <div class="svc-price">от 3500 сомони</div>
+      </div>
+      <div class="service-card">
+        <div class="svc-icon" style="background:#EAF3DE"><i class="ti ti-align-center" style="font-size:22px;color:#639922" aria-hidden="true"></i></div>
+        <h3>Ортодонтия</h3>
+        <p>Брекеты и элайнеры для выравнивания зубов. Для детей и взрослых.</p>
+        <div class="svc-price">от 2000 сомони</div>
+      </div>
+      <div class="service-card">
+        <div class="svc-icon" style="background:#FAEEDA"><i class="ti ti-heart" style="font-size:22px;color:#BA7517" aria-hidden="true"></i></div>
+        <h3>Детская стоматология</h3>
+        <p>Безболезненное лечение для детей. Добрый подход и игровая атмосфера.</p>
+        <div class="svc-price">от 300 сомони</div>
+      </div>
+      <div class="service-card">
+        <div class="svc-icon" style="background:#FBEAF0"><i class="ti ti-wand" style="font-size:22px;color:#D4537E" aria-hidden="true"></i></div>
+        <h3>Эстетика улыбки</h3>
+        <p>Виниры, художественная реставрация. Создаём идеальную улыбку.</p>
+        <div class="svc-price">от 1500 сомони</div>
+      </div>
+      <div class="service-card">
+        <div class="svc-icon" style="background:#E1F5EE"><i class="ti ti-search" style="font-size:22px;color:#1D9E75" aria-hidden="true"></i></div>
+        <h3>Профилактика</h3>
+        <p>Чистка, снятие камня, фторирование. Поддерживаем здоровье ваших зубов.</p>
+        <div class="svc-price">от 250 сомони</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="section-alt">
+  <div class="section-header">
+    <div class="section-tag">Почему мы</div>
+    <h2>Доверяют тысячи пациентов</h2>
+    <p>Мы работаем по европейским стандартам качества и заботимся о каждом пациенте</p>
+  </div>
+  <div class="grid-wrap">
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-num">15+</div>
+        <h4>Лет на рынке</h4>
+        <p>Опыт и репутация — главные ценности нашей клиники. Работаем с 2009 года.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">0%</div>
+        <h4>Боли при лечении</h4>
+        <p>Современная анестезия и щадящие методы делают лечение полностью комфортным.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">2 года</div>
+        <h4>Гарантия на работу</h4>
+        <p>Даём официальную гарантию на все виды лечения и протезирования.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">3D</div>
+        <h4>Диагностика</h4>
+        <p>Компьютерный томограф и цифровой рентген для точной и быстрой диагностики.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOCTORS -->
+<section class="section" id="doctors">
+  <div class="section-header">
+    <div class="section-tag">Наш коллектив</div>
+    <h2>Опытные врачи-специалисты</h2>
+    <p>Каждый врач имеет высшее образование и регулярно проходит повышение квалификации</p>
+  </div>
+  <div class="grid-wrap">
+    <div class="doctors-grid">
+      <div class="doctor-card">
+        <div class="avatar" style="background:#E1F5EE;color:#085041">АД</div>
+        <h3>Алишер Давлатов</h3>
+        <div class="spec">Главный врач · Хирург</div>
+        <div class="exp">Опыт 18 лет</div>
+      </div>
+      <div class="doctor-card">
+        <div class="avatar" style="background:#EEEDFE;color:#26215C">МН</div>
+        <h3>Малика Назарова</h3>
+        <div class="spec">Ортодонт</div>
+        <div class="exp">Опыт 11 лет</div>
+      </div>
+      <div class="doctor-card">
+        <div class="avatar" style="background:#E6F1FB;color:#042C53">РУ</div>
+        <h3>Рустам Умаров</h3>
+        <div class="spec">Терапевт · Эстетика</div>
+        <div class="exp">Опыт 9 лет</div>
+      </div>
+      <div class="doctor-card">
+        <div class="avatar" style="background:#FBEAF0;color:#4B1528">ЗМ</div>
+        <h3>Зулайхо Мирзоева</h3>
+        <div class="spec">Детский стоматолог</div>
+        <div class="exp">Опыт 14 лет</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section-alt" id="reviews">
+  <div class="section-header">
+    <div class="section-tag">Отзывы</div>
+    <h2>Что говорят наши пациенты</h2>
+    <p>Более 8000 довольных пациентов доверяют нам здоровье своих зубов</p>
+  </div>
+  <div class="grid-wrap">
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">Отличная клиника! Давно боялась стоматологов, но здесь всё прошло безболезненно. Врачи очень внимательные и профессиональные.</p>
+        <div class="review-author">
+          <div class="r-avatar" style="background:#E1F5EE;color:#085041">ФА</div>
+          <div><div class="r-name">Фарида Асланова</div><div class="r-date">март 2025</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">Поставил имплант — всё прошло отлично. Гарантия на 2 года дала уверенность. Рекомендую всем своим знакомым!</p>
+        <div class="review-author">
+          <div class="r-avatar" style="background:#E6F1FB;color:#042C53">СП</div>
+          <div><div class="r-name">Санжар Пулатов</div><div class="r-date">январь 2025</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">Привела ребёнка — он совсем не боялся! Детский стоматолог нашла подход мгновенно. Теперь вся семья лечится здесь.</p>
+        <div class="review-author">
+          <div class="r-avatar" style="background:#FBEAF0;color:#4B1528">НК</div>
+          <div><div class="r-name">Нилуфар Каримова</div><div class="r-date">февраль 2025</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / CONTACT -->
+<section class="cta-section" id="contact">
+  <div class="section-tag">Запись на приём</div>
+  <h2>Запишитесь прямо сейчас</h2>
+  <p>Оставьте номер телефона — мы перезвоним и подберём удобное для вас время</p>
+  <div class="cta-form">
+    <input type="tel" placeholder="Ваш номер телефона" aria-label="Номер телефона" />
+    <button type="button" onclick="submitForm()">Записаться &rarr;</button>
+  </div>
+  <div class="cta-info">
+    <div class="cta-info-item"><i class="ti ti-clock" style="font-size:16px" aria-hidden="true"></i>Пн–Сб: 8:00 — 20:00</div>
+    <div class="cta-info-item"><i class="ti ti-phone" style="font-size:16px" aria-hidden="true"></i><a href="tel:+992920000000" style="color:inherit">+992 92 000-00-00</a></div>
+    <div class="cta-info-item"><i class="ti ti-map-pin" style="font-size:16px" aria-hidden="true"></i>г. Исфара, ул. Ленина, 45</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-brand">
+    <div style="display:flex;align-items:center;gap:8px">
+      <div class="logo-icon"><i class="ti ti-tooth" style="color:#fff;font-size:18px" aria-hidden="true"></i></div>
+      <span style="font-weight:700;font-size:15px">ДентаЛюкс</span>
+    </div>
+    <p>Профессиональная стоматология в Исфаре. Здоровые зубы — счастливая жизнь.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Услуги</h4>
+    <a href="#services">Лечение зубов</a>
+    <a href="#services">Протезирование</a>
+    <a href="#services">Имплантация</a>
+    <a href="#services">Ортодонтия</a>
+    <a href="#services">Отбеливание</a>
+  </div>
+  <div class="footer-col">
+    <h4>Клиника</h4>
+    <a href="#">О нас</a>
+    <a href="#doctors">Наши врачи</a>
+    <a href="#services">Цены</a>
+    <a href="#reviews">Отзывы</a>
+    <a href="#contact">Контакты</a>
+  </div>
+  <div class="footer-col">
+    <h4>Контакты</h4>
+    <a href="tel:+992920000000"><i class="ti ti-phone" style="vertical-align:-2px;margin-right:4px" aria-hidden="true"></i>+992 92 000-00-00</a>
+    <a href="mailto:info@dentalux.tj"><i class="ti ti-mail" style="vertical-align:-2px;margin-right:4px" aria-hidden="true"></i>info@dentalux.tj</a>
+    <a href="#"><i class="ti ti-map-pin" style="vertical-align:-2px;margin-right:4px" aria-hidden="true"></i>г. Исфара, ул. Ленина, 45</a>
+    <a href="https://t.me/dentalux" target="_blank" rel="noopener"><i class="ti ti-brand-telegram" style="vertical-align:-2px;margin-right:4px" aria-hidden="true"></i>Telegram</a>
+  </div>
+</footer>
+<div class="footer-bottom">© 2025 ДентаЛюкс. Все права защищены &nbsp;·&nbsp; г. Исфара, Таджикистан</div>
+
+<script>
+function openMobile(){document.getElementById('mobileMenu').classList.add('open');document.body.style.overflow='hidden'}
+function closeMobile(){document.getElementById('mobileMenu').classList.remove('open');document.body.style.overflow=''}
+function submitForm(){
+  var input=document.querySelector('.cta-form input');
+  var val=input.value.trim();
+  if(!val){input.focus();input.style.outline='2px solid #ff4444';setTimeout(function(){input.style.outline='none'},2000);return}
+  input.value='';
+  var btn=document.querySelector('.cta-form button');
+  var orig=btn.textContent;
+  btn.textContent='✓ Заявка отправлена!';
+  btn.style.background='#E1F5EE';
+  btn.style.color='#085041';
+  setTimeout(function(){btn.textContent=orig;btn.style.background='';btn.style.color=''},3000);
+}
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    var id=this.getAttribute('href');
+    if(id==='#')return;
+    var el=document.querySelector(id);
+    if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth'})}
+  })
+});
+</script>
+</body>
+</html>
